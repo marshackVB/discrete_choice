@@ -94,3 +94,4 @@ See `docs/MODELING_GUIDE.md` for full modeling guidance and `examples/Discrete C
 * Inventory-aware revenue management
 * Customer heterogeneity via latent classes
 * Notebook wrappers for Spark-to-Pandas-to-PyTorch pipelines
+* Bootstrap or Hessian-based confidence intervals on price coefficients
