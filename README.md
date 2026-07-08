@@ -2,6 +2,25 @@
 
 This repository packages a reusable implementation pattern for training and analyzing discrete choice models in Databricks. It is intentionally domain-agnostic: the same workflow can support retail assortment, pricing, transportation, telecom plan choice, insurance product selection, digital subscription bundles, and other customer choice problems.
 
+## When is a discrete choice model a good fit?
+
+Discrete choice models are well suited when:
+
+* **Customers select one option from a finite set** — a product tier, a seat category, a service plan, an insurance policy, or an offer bundle. The model is built around the structure of that decision.
+* **You need to understand substitution** — when you raise the price of one option, customers don't just stop buying; some switch to cheaper alternatives. Discrete choice captures these cross-option effects in a single framework, whereas separate demand curves for each product cannot.
+* **An opt-out matters** — many customers choose nothing. Including a "no purchase" alternative lets the model separately estimate how many customers leave the market entirely versus simply switch options when prices change.
+* **Revenue optimization is the goal** — once the model is estimated, expected revenue for any candidate price vector is a closed-form function of the estimated parameters. This makes it straightforward to search for revenue-maximizing prices using standard optimizers.
+* **You have individual-level choice observations** — the model trains on records of what each customer actually chose, alongside the prices and attributes they faced. It does not require aggregate market share data.
+
+## Advantages over alternative approaches
+
+| Approach | Limitation | How discrete choice improves on it |
+| --- | --- | --- |
+| Separate demand curves per product | Ignores cross-product substitution | All options share a single utility denominator; changing one price shifts probabilities for all options simultaneously |
+| Revenue-per-unit regression | Treats volume and price independently | Models the full decision — probability of purchase and which option — in one step |
+| A/B test–based elasticity | Requires live experiments; one product at a time | Estimates price sensitivity from historical observational data across all options at once |
+| Rule-based pricing | Static; cannot adapt to observed demand patterns | Optimized prices are derived directly from estimated customer preferences |
+
 ## Repository layout
 
 ```text
